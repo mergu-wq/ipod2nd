@@ -32,6 +32,7 @@
 
 ## Phase 4 — Music Manager
 - [x] Dışa aktarılmış medya kütüphanesini salt okunur listele
+- [x] Kayıtlı playlist üyeliklerini şarkılarla eşleştir
 - [ ] Playlist ve metadata dışa aktar
 - [x] ifuse ile salt okunur iTunes_Control dışa aktarma aracı geliştir
 - [ ] Gerçek iPod touch 2 / iOS 4.2.1 üzerinde AFC medya erişimini doğrula
