@@ -9,12 +9,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import platform
 import shutil
 import subprocess
 import sys
 import tempfile
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Sequence
@@ -44,7 +45,7 @@ class BackupPlan:
     destination: str
     available_bytes: int
     device: DeviceSnapshot
-    command: tuple[str, ...]
+    command: tuple[str, ...] = field(repr=False)
 
     @property
     def display_command(self) -> str:
@@ -90,7 +91,7 @@ def _inventory_files(root: Path) -> list[dict[str, object]]:
         raise BackupError("Backup directory does not exist or is not a directory.")
 
     records: list[dict[str, object]] = []
-    for current, directories, filenames in __import__("os").walk(root, followlinks=False):
+    for current, directories, filenames in os.walk(root, followlinks=False):
         current_path = Path(current)
         for directory in list(directories):
             candidate = current_path / directory
@@ -121,7 +122,10 @@ def create_integrity_manifest(
     now: datetime | None = None,
 ) -> BackupResult:
     """Write a sidecar integrity manifest without modifying backup contents."""
-    root = Path(backup_directory).expanduser().resolve()
+    supplied_root = Path(backup_directory).expanduser()
+    if supplied_root.is_symlink():
+        raise BackupError("Backup directory cannot be a symbolic link.")
+    root = supplied_root.resolve()
     sidecar = manifest_path(root)
     if sidecar.exists():
         raise BackupError(f"Integrity manifest already exists: {sidecar}")
@@ -189,7 +193,7 @@ def verify_integrity_manifest(backup_directory: str | Path) -> BackupResult:
     if payload.get("schema_version") != 1:
         raise BackupError("Unsupported integrity manifest schema.")
     records = payload.get("files")
-    if not isinstance(records, list):
+    if not isinstance(records, list) or not all(isinstance(item, dict) for item in records):
         raise BackupError("Integrity manifest has no valid file inventory.")
 
     current = _inventory_files(root)
@@ -284,6 +288,8 @@ def build_backup_plan(
         )
 
     root = Path(destination).expanduser()
+    if root.is_symlink():
+        raise BackupError("Backup destination cannot be a symbolic link.")
     if not root.is_absolute():
         root = Path.cwd() / root
     root = root.resolve(strict=False)
@@ -326,6 +332,18 @@ def execute_backup(
     confirmation: Callable[[str], str] = input,
 ) -> BackupResult:
     """Run the one permitted device action after an explicit typed confirmation."""
+    if Path(plan.command[0]).name != "idevicebackup2" or len(plan.command) != 6:
+        raise BackupError("Backup plan contains an unexpected executable or argument count.")
+    if plan.command[1] != "-u" or plan.command[3:5] != ("backup", "--full"):
+        raise BackupError("Only the fixed full-backup command is permitted.")
+    if Path(plan.command[5]).resolve() != Path(plan.destination).resolve():
+        raise BackupError("Backup command destination does not match the approved destination.")
+    if not (
+        plan.device.product_type == EXPECTED_PRODUCT_TYPE
+        and plan.device.product_version == EXPECTED_PRODUCT_VERSION
+        and plan.device.build_version == EXPECTED_BUILD_VERSION
+    ):
+        raise BackupError("Backup plan device profile is not the expected iPod touch 2 profile.")
     if confirmation(
         f"To start a full computer backup of {plan.device.product_type}, "
         f"type exactly '{_CONFIRMATION}': "
