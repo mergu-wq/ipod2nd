@@ -6,11 +6,12 @@
 
 ## Projenin şu anki durumu
 
-Depo; mimari belgeleri, upstream araştırmaları, otomatik testler ve dört CLI aracı içerir:
+Depo; mimari belgeleri, upstream araştırmaları, otomatik testler ve beş CLI aracı içerir:
 - `retropod-info`: sınırlı cihaz kimlik bilgilerini okur.
 - `retropod-doctor`: host araçlarını ve USB cihaz görünürlüğünü kontrol eder.
 - `retropod-backup`: full computer backup için ön kontrol yapar; varsayılan olarak yalnızca dry-run gösterir. Gerçek yedekleme için `--execute` ve yazılı onay gerekir.
 - `retropod-music`: standart medya alanını ifuse ile salt okunur bağlayıp `iTunes_Control` klasörünü bilgisayara aktarır; varsayılanı dry-run'dır.
+- `retropod-library`: dışa aktarılmış iTunes SQLite veritabanlarından şarkı adlarını, sanatçıları ve dosya konumlarını salt okunur listeler.
 - `retropod-library`: dışa aktarılmış `Library.itdb` ve `Locations.itdb` veritabanlarını salt okunur açıp şarkı adlarını medya dosyalarının konumlarıyla eşleştirir.
 
 Henüz jailbreak, restore, downgrade veya cihazdan dosya silme özelliği uygulanmamıştır.
@@ -62,6 +63,7 @@ pytest
 - [USB diagnostics](docs/USB_DIAGNOSTICS.md)
 - [Backup workflow](docs/BACKUP_WORKFLOW.md)
 - [Read-only music export](docs/MUSIC_EXPORT.md)
+- [iTunes SQLite database notes](docs/SQLITE_LIBRARY.md)
 - [iTunes SQLite database notes](docs/SQLITE_LIBRARY.md)
 - [Backup test scenarios](docs/BACKUP_TESTS.md)
 - [Jailbreak source analysis](docs/JAILBREAK_RESEARCH.md)
