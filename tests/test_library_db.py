@@ -35,6 +35,19 @@ def make_export(tmp_path: Path) -> Path:
                 disc_number INTEGER
             )
         """)
+        db.execute("""
+            CREATE TABLE container (
+                pid INTEGER PRIMARY KEY,
+                name TEXT
+            )
+        """)
+        db.execute("""
+            CREATE TABLE item_to_container (
+                item_pid INTEGER,
+                container_pid INTEGER,
+                physical_order INTEGER
+            )
+        """)
         db.executemany(
             "INSERT INTO item VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
             [
@@ -42,6 +55,14 @@ def make_export(tmp_path: Path) -> Path:
                 (102, 1, "Wait", "M83", "Hurry Up, We're Dreaming", 350000, 3, 1),
                 (103, 2, "A Movie", "Director", "Film", 900000, 1, 1),
             ],
+        )
+        db.executemany(
+            "INSERT INTO container VALUES (?, ?)",
+            [(501, "Favorites"), (502, "Road Trip")],
+        )
+        db.executemany(
+            "INSERT INTO item_to_container VALUES (?, ?, ?)",
+            [(101, 501, 1), (101, 502, 3), (102, 502, 1)],
         )
 
     locations = dbdir / "Locations.itdb"
@@ -90,6 +111,7 @@ def test_inspect_maps_song_metadata_to_opaque_file_names(tmp_path):
     assert first.relative_path == "Music/F00/ABCD1234.mp3"
     assert first.file_exists is True
     assert first.database_file_size == 10
+    assert first.playlist_names == ("Favorites", "Road Trip")
 
 
 def test_inspect_reports_missing_local_media_file(tmp_path):
@@ -97,6 +119,7 @@ def test_inspect_reports_missing_local_media_file(tmp_path):
     missing = next(record for record in records if record.title == "Wait")
     assert missing.relative_path == "Music/F00/MISSING.mp3"
     assert missing.file_exists is False
+    assert missing.playlist_names == ("Road Trip",)
 
 
 def test_inspector_does_not_change_database_or_media_files(tmp_path):
