@@ -29,6 +29,12 @@ Bu işlemler için ayrı, açık onay ve kurtarma planı gerekir.
 - İndirme kaynağı, sürüm ve SHA-256 özeti kaydedilir.
 - Wi-Fi veya Bluetooth açılması hiçbir normal USB yönetim özelliğinin ön koşulu yapılmaz.
 
+## Yedek kapsamı
+
+- `idevicebackup2` ile alınan bilgisayar yedeği, bilgisayardan eşzamanlanmış müzikleri garanti etmez.
+- Müzik silme veya jailbreak öncesinde medya dosyaları ayrı olarak dışa aktarılmalı ve doğrulanmalıdır.
+- SHA-256 manifesti yerel dosyaların sonradan değişip değişmediğini gösterir; yedeğin geri yüklenebilir olduğunu kanıtlamaz.
+
 ## Müzik silme güvenliği
 
 Bir şarkı silinmeden önce:
