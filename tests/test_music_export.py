@@ -81,6 +81,20 @@ def test_music_export_rejects_ifuse_120(tmp_path):
         build_music_export_plan(tmp_path / "music-export", runner=runner, which=which, host_system="Linux")
 
 
+def test_music_export_rejects_versions_older_than_121(tmp_path):
+    runner, which, _calls, _ = fake_host(tmp_path, version="ifuse 1.1.4")
+    with pytest.raises(MusicExportError, match="older than the validated minimum"):
+        build_music_export_plan(tmp_path / "music-export", runner=runner, which=which, host_system="Linux")
+
+
+def test_music_export_plan_repr_hides_device_identifier(tmp_path):
+    runner, which, _calls, _ = fake_host(tmp_path)
+    plan = build_music_export_plan(
+        tmp_path / "music-export", runner=runner, which=which, host_system="Linux"
+    )
+    assert VALID_UDID not in repr(plan)
+
+
 def test_music_export_rejects_wrong_device(tmp_path):
     wrong = dict(TARGET)
     wrong["ProductVersion"] = "4.1"
