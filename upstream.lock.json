@@ -18,8 +18,14 @@
       "release_asset_url": "https://github.com/LukeZGD/Legacy-iOS-Kit/releases/download/latest/Legacy-iOS-Kit_v26.12.32.zip",
       "release_asset_sha256": "d32ae0111d7f984ac7d55bdb75108cf1d7284f08ec808ed3f8d065824ed4171a",
       "license": "GPL-3.0",
-      "supported_host_families": ["Linux", "macOS"],
-      "supported_host_architectures": ["x86_64", "arm64"],
+      "supported_host_families": [
+        "Linux",
+        "macOS"
+      ],
+      "supported_host_architectures": [
+        "x86_64",
+        "arm64"
+      ],
       "upstream_device_firmware_claim": "iPod touch 2 (iPod2,1), iOS 3.1 through 4.2.1",
       "integration_status": "research_only_not_downloaded_or_executed"
     },
@@ -27,7 +33,13 @@
       "repository": "https://github.com/libimobiledevice/libimobiledevice",
       "branch": "master",
       "source_commit": "d575e482df84eab43d84cbd8670e63892992bd20",
-      "integration_status": "host_package_used_for_read_only_device_diagnostics"
+      "integration_status": "host_package_used_for_read_only_device_diagnostics",
+      "backup_tool": "idevicebackup2",
+      "backup_manual": "https://github.com/libimobiledevice/libimobiledevice/blob/master/docs/idevicebackup2.1",
+      "documented_minimum_ios": "4.0",
+      "documented_command": "idevicebackup2 -u <UDID> backup --full <DIRECTORY>",
+      "physical_target_validation": "pending_on_iPod2,1_iOS_4.2.1",
+      "backup_media_limitation_reference": "https://support.apple.com/en-us/108771"
     },
     "libirecovery": {
       "repository": "https://github.com/libimobiledevice/libirecovery",
