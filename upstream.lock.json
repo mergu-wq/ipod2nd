@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "retrieved_at": "2026-12-29",
+  "target_device": {
+    "reported_model_code": "MB531BT",
+    "expected_product_type": "iPod2,1",
+    "expected_ios_version": "4.2.1",
+    "expected_build": "8C148"
+  },
+  "upstreams": {
+    "legacy_ios_kit": {
+      "repository": "https://github.com/LukeZGD/Legacy-iOS-Kit",
+      "branch": "main",
+      "source_commit": "63179c3b4fe9d070bb0026f76feff8e763d1f37d",
+      "release_tag": "latest",
+      "release_name": "Latest-v26.12.32",
+      "release_asset": "Legacy-iOS-Kit_v26.12.32.zip",
+      "release_asset_url": "https://github.com/LukeZGD/Legacy-iOS-Kit/releases/download/latest/Legacy-iOS-Kit_v26.12.32.zip",
+      "release_asset_sha256": "d32ae0111d7f984ac7d55bdb75108cf1d7284f08ec808ed3f8d065824ed4171a",
+      "license": "GPL-3.0",
+      "supported_host_families": ["Linux", "macOS"],
+      "supported_host_architectures": ["x86_64", "arm64"],
+      "upstream_device_firmware_claim": "iPod touch 2 (iPod2,1), iOS 3.1 through 4.2.1",
+      "integration_status": "research_only_not_downloaded_or_executed"
+    },
+    "libimobiledevice": {
+      "repository": "https://github.com/libimobiledevice/libimobiledevice",
+      "branch": "master",
+      "source_commit": "d575e482df84eab43d84cbd8670e63892992bd20",
+      "integration_status": "host_package_used_for_read_only_device_diagnostics"
+    },
+    "libirecovery": {
+      "repository": "https://github.com/libimobiledevice/libirecovery",
+      "branch": "master",
+      "source_commit": "d767ca577ad4bc365570a7ef079c8d9a8ab03baa",
+      "integration_status": "research_only"
+    }
+  },
+  "safety_notes": [
+    "The Legacy-iOS-Kit release asset digest is copied from GitHub release metadata; it is not a publisher signature.",
+    "The upstream source commit was reported as unsigned by GitHub at the time of inspection.",
+    "The 4.2.1 jailbreak preparation logic assembles GreenPois0n payload files into a custom IPSW path; treat this flow as potentially data-destructive until tested independently.",
+    "Do not run restore, downgrade, jailbreak, DFU, or recovery actions before a verified backup and a reviewed recovery plan."
+  ]
+}
