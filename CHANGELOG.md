@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Added `retropod-library`: read-only SQLite inspection joining `Library.itdb` track metadata with `Locations.itdb` media paths.
+- Added `retropod-library`: read-only SQLite inspection joining `Library.itdb` track metadata with `Locations.itdb` media paths and stored playlist memberships.
 - Added fixture tests for song/title mapping, missing media reporting, symlink rejection and database immutability.
 - Added `retropod-music`: read-only ifuse export of the standard `iTunes_Control` media tree with explicit confirmation and SHA-256 manifest.
 - Pinned ifuse 1.2.1 and blocked upstream's known data-corrupting 1.2.0 release.
