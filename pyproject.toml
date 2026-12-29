@@ -26,6 +26,7 @@ dev = ["pytest>=8"]
 retropod-info = "retropod.device_info:main"
 retropod-doctor = "retropod.doctor:main"
 retropod-backup = "retropod.backup:main"
+retropod-music = "retropod.music_export:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
