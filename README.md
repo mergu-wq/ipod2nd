@@ -57,6 +57,7 @@ pytest
 
 ## Belgeler
 
+- [Linux Mint / Ubuntu host setup](docs/HOST_SETUP_LINUX.md)
 - [Cihaz profili](docs/DEVICE_PROFILE.md)
 - [Mimari](docs/ARCHITECTURE.md)
 - [Yol haritası](docs/ROADMAP.md)
