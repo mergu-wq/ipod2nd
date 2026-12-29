@@ -6,7 +6,7 @@
 
 ## Projenin şu anki durumu
 
-Depo; mimari belgeleri, upstream araştırmaları, otomatik testler ve üç CLI aracı içerir:
+Depo; mimari belgeleri, upstream araştırmaları, otomatik testler ve dört CLI aracı içerir:
 - `retropod-info`: sınırlı cihaz kimlik bilgilerini okur.
 - `retropod-doctor`: host araçlarını ve USB cihaz görünürlüğünü kontrol eder.
 - `retropod-backup`: full computer backup için ön kontrol yapar; varsayılan olarak yalnızca dry-run gösterir. Gerçek yedekleme için `--execute` ve yazılı onay gerekir.
