@@ -14,9 +14,11 @@
 - [ ] Windows ve Linux Mint bilgisayar kurulumunda kullanıcı testi
 
 ## Phase 2 — Backup and evidence
-- [ ] iOS 4.2.1 ile uyumlu yedekleme yöntemini doğrula
-- [ ] Yedek içeriğinin bütünlüğünü kontrol et
-- [ ] Manifest ve SHA-256 dosya özetleri
+- [x] iOS 4+ için idevicebackup2 komut biçimini ve manuel desteğini doğrula
+- [x] Güvenli, dry-run öncelikli full-backup ön kontrolünü geliştir
+- [x] Yedek dosyaları için SHA-256 sidecar manifesti ve doğrulama
+- [ ] Gerçek iPod touch 2 / iOS 4.2.1 ile protokol testini tamamla
+- [ ] Yedek içeriğinin kapsamını ve şifreleme durumunu test et
 - [ ] Geri yükleme tatbikatı; kullanıcı verisine dokunmadan test
 
 ## Phase 3 — Jailbreak integration
@@ -31,7 +33,7 @@
 ## Phase 4 — Music Manager
 - [ ] Medya kütüphanesini salt okunur listele
 - [ ] Playlist ve metadata dışa aktar
-- [ ] Dosyaları kopyalayarak yedekle
+- [ ] Senkronize müzik dosyalarını ayrıca kopyalayarak yedekle
 - [ ] Önizleme (dry-run) ve seçim listesi
 - [ ] Tek şarkı silme
 - [ ] Veritabanı tutarlılık kontrolü
