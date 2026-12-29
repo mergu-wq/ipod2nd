@@ -31,11 +31,12 @@
 - [ ] Başarısızlık ve kurtarma kılavuzu
 
 ## Phase 4 — Music Manager
-- [ ] Medya kütüphanesini salt okunur listele
+- [x] Dışa aktarılmış medya kütüphanesini salt okunur listele
 - [ ] Playlist ve metadata dışa aktar
 - [x] ifuse ile salt okunur iTunes_Control dışa aktarma aracı geliştir
 - [ ] Gerçek iPod touch 2 / iOS 4.2.1 üzerinde AFC medya erişimini doğrula
-- [ ] iTunes veritabanını çözümleyip şarkı adlarıyla dosya yollarını eşleştir
+- [x] iTunes `Library.itdb` ve `Locations.itdb` dosyalarını salt okunur çözümle
+- [ ] Gerçek iPod touch 2 / iOS 4.2.1 export üzerinde DB şemasını doğrula
 - [ ] Önizleme (dry-run) ve seçim listesi
 - [ ] Tek şarkı silme
 - [ ] Veritabanı tutarlılık kontrolü
