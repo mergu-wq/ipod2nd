@@ -57,6 +57,8 @@ pytest
 - [Mimari](docs/ARCHITECTURE.md)
 - [Yol haritası](docs/ROADMAP.md)
 - [USB diagnostics](docs/USB_DIAGNOSTICS.md)
+- [Jailbreak source analysis](docs/JAILBREAK_RESEARCH.md)
+- [Pinned upstream versions and checksums](upstream.lock.json)
 - [Geliştirme rehberi](docs/DEVELOPMENT.md)
 - [Harici projeler ve lisans notları](docs/UPSTREAMS.md)
 - [Güvenli işlem kuralları](docs/SAFE_OPERATIONS.md)
