@@ -33,7 +33,9 @@
 ## Phase 4 — Music Manager
 - [ ] Medya kütüphanesini salt okunur listele
 - [ ] Playlist ve metadata dışa aktar
-- [ ] Senkronize müzik dosyalarını ayrıca kopyalayarak yedekle
+- [x] ifuse ile salt okunur iTunes_Control dışa aktarma aracı geliştir
+- [ ] Gerçek iPod touch 2 / iOS 4.2.1 üzerinde AFC medya erişimini doğrula
+- [ ] iTunes veritabanını çözümleyip şarkı adlarıyla dosya yollarını eşleştir
 - [ ] Önizleme (dry-run) ve seçim listesi
 - [ ] Tek şarkı silme
 - [ ] Veritabanı tutarlılık kontrolü
