@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -180,7 +181,10 @@ def create_integrity_manifest(
 
 def verify_integrity_manifest(backup_directory: str | Path) -> BackupResult:
     """Verify that all files still match the backup's sidecar SHA-256 inventory."""
-    root = Path(backup_directory).expanduser().resolve()
+    supplied_root = Path(backup_directory).expanduser()
+    if supplied_root.is_symlink():
+        raise BackupError("Backup directory cannot be a symbolic link.")
+    root = supplied_root.resolve()
     sidecar = manifest_path(root)
     if not sidecar.is_file():
         raise BackupError(f"Integrity manifest not found: {sidecar}")
@@ -268,6 +272,9 @@ def build_backup_plan(
             "Disconnect other Apple devices and retry."
         )
 
+    if not re.fullmatch(r"[0-9A-Fa-f]{40}", device_ids[0]):
+        raise BackupError("The connected device identifier is not a valid 40-character iOS UDID.")
+
     try:
         device = collect_device_info(
             executable=str(paths["ideviceinfo"]),
@@ -351,6 +358,8 @@ def execute_backup(
         raise BackupError("Confirmation did not match; no backup was started.")
 
     root = Path(plan.destination)
+    if root.is_symlink():
+        raise BackupError("Backup destination became a symbolic link after preflight.")
     if root.exists() and (not root.is_dir() or any(root.iterdir())):
         raise BackupError("Backup destination changed after preflight; refusing to overwrite.")
     if manifest_path(root).exists():
