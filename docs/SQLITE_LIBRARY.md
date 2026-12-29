@@ -68,7 +68,7 @@ For JSON:
 retropod-library inspect ./exports/ipod-music --json
 ```
 
-The output includes the song title, artist, album, duration, track/disc number, relative file path, and whether the file exists in the copied export.
+The output includes the song title, artist, album, duration, track/disc number, indexed playlist names, relative file path, and whether the file exists in the copied export. Smart-playlist rules are not evaluated; only stored item-to-container memberships are displayed.
 
 ## Deletion is a later phase
 
