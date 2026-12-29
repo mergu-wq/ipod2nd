@@ -4,11 +4,11 @@ RetroPod Lab, cihazla konuşan katmanları kullanıcı arayüzünden ve riskli i
 
 ## Katmanlar
 
-1. **Host / USB adapter** — Bilgisayardaki libimobiledevice ve libirecovery araçlarıyla konuşur.
+1. **Host / USB adapter** — Bilgisayardaki libimobiledevice, ifuse ve libirecovery araçlarıyla konuşur.
 2. **Device profile** — ProductType, iOS sürümü ve build değerlerinden hedef cihazı doğrular.
 3. **Safety controller** — İşlem ön koşullarını, yedek durumunu, dry-run ve onay kapılarını denetler.
 4. **External tool adapters** — Legacy-iOS-Kit gibi upstream araçları ayrı süreç olarak çalıştırır; kaynak sürümünü ve komut biçimini kaydeder.
-5. **Feature modules** — Backup, Music Manager, package inspection, tweak development.
+5. **Feature modules** — Backup, read-only Music Export, Music Manager, package inspection, tweak development.
 6. **UI** — İlk aşamada CLI; daha sonra Windows masaüstü arayüzü.
 
 ## CLI prototipleri
@@ -16,12 +16,15 @@ RetroPod Lab, cihazla konuşan katmanları kullanıcı arayüzünden ve riskli i
 - `retropod-info`: ProductType, ProductVersion ve BuildVersion okur.
 - `retropod-doctor`: host platformu, `idevice_id` / `ideviceinfo` kurulumunu ve tek bağlı cihazı kontrol eder.
 - `retropod-backup`: tam bilgisayar yedeği için cihaz kimliği/firmware/klasör ön kontrolünü yapar. Varsayılanı dry-run'dır. Yalnızca `--execute` ve açık yazılı onayla `idevicebackup2 backup --full` komutunu başlatır; restore veya erase komutu üretmez.
+- `retropod-music`: normal AFC medya alanını ifuse ve FUSE `ro` seçeneğiyle salt okunur bağlar; `iTunes_Control` ağacını bilgisayara kopyalayıp unmount eder. Root/AFC2 erişimi istemez.
 
-İlk iki komut salt okunurdur. Backup komutu cihazdan yedek verisini bilgisayara okur; iPod'un dosya sistemine keyfi yazma veya silme yapmaz. Yedek dosyalarının SHA-256 envanteri, backup klasörünün dışında bir sidecar dosyasında tutulur.
+Backup ve Music Export, cihazdan bilgisayara veri okur; keyfi cihaz dosyası yazma veya silme yapmaz. Dosyaların SHA-256 envanteri, ilgili klasörün dışında sidecar dosyasında tutulur.
 
 ## Yedek ve müzik ayrımı
 
-Bir bilgisayar yedeği, bilgisayardan cihaza eşzamanlanmış MP3'leri otomatik olarak arşivlemez. Music Manager için ayrıca müzik medyası ve medya veritabanı okuma/dışa aktarma yolu araştırılmalıdır. Yalnızca ses dosyasını silmek tutarsız veya hayalet kayıtlar bırakabilir; silme özelliği gerçek iOS 4.2.1 veritabanı üzerinde doğrulanmadan geliştirilmeyecektir.
+Bir bilgisayar yedeği, bilgisayardan cihaza eşzamanlanmış MP3'leri otomatik olarak arşivlemez. Music Export bu dosyaları ve iTunes metadata dizinini ayrı olarak kopyalar. Music Manager daha sonra iTunes veritabanından opaque dosya adlarını şarkı bilgileriyle eşleştirecektir.
+
+Yalnızca ses dosyasını silmek tutarsız veya hayalet kayıtlar bırakabilir; silme özelliği gerçek iOS 4.2.1 veritabanı biçimi test edilmeden geliştirilmeyecektir.
 
 ## Jailbreak entegrasyonu
 
