@@ -21,7 +21,7 @@ TARGET = {
 }
 
 
-def fake_host(tmp_path, *, device_ids="PRIVATE-UDID\n", target=None):
+def fake_host(tmp_path, *, device_ids=("a" * 40) + "\n", target=None):
     calls = []
     values = target or TARGET
 
@@ -57,14 +57,14 @@ def test_backup_plan_is_dry_preflight_and_redacts_udid(tmp_path):
 
     assert plan.device.matches_reported_target
     assert plan.command[-3:] == ("backup", "--full", str(destination))
-    assert "PRIVATE-UDID" not in plan.display_command
-    assert "PRIVATE-UDID" not in str(plan)
+    assert ("a" * 40) not in plan.display_command
+    assert ("a" * 40) not in str(plan)
     assert not destination.exists()
     assert len(calls) == 4  # enumerate + three allow-listed identity reads
 
 
 def test_backup_plan_refuses_multiple_devices(tmp_path):
-    runner, which, calls = fake_host(tmp_path, device_ids="ONE\nTWO\n")
+    runner, which, calls = fake_host(tmp_path, device_ids=("1" * 40) + "\n" + ("2" * 40) + "\n")
     with pytest.raises(BackupError, match="exactly one"):
         build_backup_plan(tmp_path / "backup", runner=runner, which=which, host_system="Linux")
     assert len(calls) == 1
