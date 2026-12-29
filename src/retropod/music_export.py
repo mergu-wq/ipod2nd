@@ -201,7 +201,11 @@ def _copy_regular_tree(source: Path, destination: Path) -> tuple[int, int]:
 
         for filename in filenames:
             candidate = current_path / filename
-            if candidate.is_symlink() or not candidate.is_file():
+            if candidate.is_symlink():
+                raise MusicExportError(
+                    f"Symbolic link found in media library: {candidate.relative_to(source)}"
+                )
+            if not candidate.is_file():
                 raise MusicExportError(
                     f"Unsupported file type in media library: {candidate.relative_to(source)}"
                 )
