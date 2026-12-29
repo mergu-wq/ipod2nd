@@ -6,43 +6,32 @@
 
 ## Projenin şu anki durumu
 
-Bu depo yeni oluşturuldu. İlk commit; mimari belgeleri, araştırma notlarını ve yalnızca bilgi okuyan bir cihaz tanıma CLI prototipini içerir.
+Depo; mimari belgeleri, upstream araştırmaları, otomatik testler ve iki salt okunur CLI prototipi içerir:
+- `retropod-info`: sınırlı cihaz kimlik bilgilerini okur.
+- `retropod-doctor`: host araçlarını ve USB cihaz görünürlüğünü kontrol eder.
 
-Henüz:
-- jailbreak veya exploit kodu eklenmedi;
-- firmware indirme, restore, downgrade veya cihazı silme komutu yok;
-- müzik dosyası silme özelliği yok;
-- harici projelerin kaynak kodu kopyalanmadı.
-
-Bu ayrım bilinçlidir: Önce doğru cihazı tanımak, uyumluluğu kanıtlamak ve yedekleme akışını kurmak; sonra cihazda değişiklik yapan özelliklere geçmek istiyoruz.
-
-## İlk hedefler
-
-1. USB üzerinden cihaz ve firmware bilgisini salt okunur biçimde doğrulamak.
-2. Yedekleme ve kurtarma prosedürlerini belgelemek.
-3. Legacy-iOS-Kit gibi mevcut araçları harici araç olarak güvenli şekilde çağırmak; kodlarını izinsiz veya lisans şartlarını incelemeden kopyalamamak.
-4. Müzik kütüphanesini ve veritabanını birlikte yöneten bir Music Manager geliştirmek.
-5. Gerekirse iOS 4.2.1 için küçük, bağımsız bir tweak geliştirmek.
+Henüz jailbreak, restore, downgrade, dosya silme veya cihazda değişiklik yapan özellik uygulanmamıştır.
 
 ## Güvenlik ilkeleri
 
 - Varsayılan davranış **salt okunur** ve **dry-run** olacaktır.
-- Hiçbir modül seri numarası, UDID veya kişisel cihaz tanımlayıcısını günlük dosyasına yazmayacaktır.
-- Jailbreak, restore, dosya silme ve veritabanı değiştirme ayrı onay gerektirecektir.
-- Her yazma işleminden önce doğrulanmış yedek ve geri dönüş adımı aranacaktır.
-- Firmware veya exploit dosyaları kaynağı ve SHA-256 özeti doğrulanmadan çalıştırılmayacaktır.
-- iPod'un Wi-Fi'sini açmak proje için şart değildir. Gerekli araçlar bilgisayarda internet üzerinden önceden indirilebilir; iPod USB ile bağlı kalabilir.
+- UDID ve seri numarası raporlara yazılmaz.
+- Jailbreak, restore, dosya silme ve veritabanı değiştirme ayrı onay gerektirir.
+- Her yazma işleminden önce doğrulanmış yedek ve geri dönüş adımı aranır.
+- Firmware veya exploit dosyaları kaynağı ve SHA-256 özeti doğrulanmadan çalıştırılmaz.
+- iPod'un Wi-Fi'sini açmak proje için şart değildir. Gerekli araçlar bilgisayara önceden indirilebilir; iPod USB ile bağlı kalabilir.
 
-## Başlangıç
+## Kurulum
 
-Python 3.10 veya üzeri gerekir. İlk CLI, bilgisayarda libimobiledevice paketinden gelen `ideviceinfo` komutunu kullanır.
+Python 3.10 veya üzeri gerekir.
 
 Linux (Debian/Ubuntu türevleri):
 
 ```bash
+sudo apt update
 sudo apt install libimobiledevice-utils
 python -m pip install -e .
-retropod-info
+retropod-doctor
 ```
 
 macOS (Homebrew):
@@ -50,8 +39,10 @@ macOS (Homebrew):
 ```bash
 brew install libimobiledevice
 python3 -m pip install -e .
-retropod-info
+retropod-doctor
 ```
+
+Cihaz kimliğini ayrı okumak için `retropod-info` komutu kullanılabilir. Makine tarafından okunabilir çıktı için her iki komutta `--json` seçeneği vardır.
 
 Birim testleri:
 
@@ -60,16 +51,15 @@ python -m pip install -e ".[dev]"
 pytest
 ```
 
-Cihaz görünmüyorsa jailbreak yapmaya veya cihazı sıfırlamaya geçmeyin. Önce USB kablosu, 30-pin bağlantı, bilgisayarın aygıt algılaması ve eşleştirme durumu kontrol edilmelidir.
-
 ## Belgeler
 
 - [Cihaz profili](docs/DEVICE_PROFILE.md)
 - [Mimari](docs/ARCHITECTURE.md)
 - [Yol haritası](docs/ROADMAP.md)
+- [USB diagnostics](docs/USB_DIAGNOSTICS.md)
+- [Geliştirme rehberi](docs/DEVELOPMENT.md)
 - [Harici projeler ve lisans notları](docs/UPSTREAMS.md)
 - [Güvenli işlem kuralları](docs/SAFE_OPERATIONS.md)
-- [Spotifusion uyumluluk değerlendirmesi](docs/SPOTIFUSION_COMPATIBILITY.md)
 
 ## Lisans ve üçüncü taraf yazılımlar
 
