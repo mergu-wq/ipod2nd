@@ -33,9 +33,10 @@ This is a **dry run**. It verifies:
 
 It prints a command with the UDID redacted and does not create the destination.
 
-To start the backup:
+To start the backup, first create the parent folder, then run the command:
 
 ```bash
+mkdir -p ./backups
 retropod-backup create ./backups/ipod2nd --execute
 ```
 
