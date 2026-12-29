@@ -17,7 +17,7 @@ RetroPod Lab, cihazla konuşan katmanları kullanıcı arayüzünden ve riskli i
 - `retropod-doctor`: host platformu, `idevice_id` / `ideviceinfo` kurulumunu ve tek bağlı cihazı kontrol eder.
 - `retropod-backup`: tam bilgisayar yedeği için cihaz kimliği/firmware/klasör ön kontrolünü yapar. Varsayılanı dry-run'dır. Yalnızca `--execute` ve açık yazılı onayla `idevicebackup2 backup --full` komutunu başlatır; restore veya erase komutu üretmez.
 - `retropod-music`: normal AFC medya alanını ifuse ve FUSE `ro` seçeneğiyle salt okunur bağlar; `iTunes_Control` ağacını bilgisayara kopyalayıp unmount eder. Root/AFC2 erişimi istemez.
-- `retropod-library`: `Library.itdb` içindeki song metadata'sını `Locations.itdb` içindeki dosya konumlarıyla salt okunur SQL sorgularıyla birleştirir. Şarkı dosyaları, playlist DB veya checksum dosyaları değiştirilmez.
+- `retropod-library`: `Library.itdb` içindeki song metadata'sını `Locations.itdb` içindeki dosya konumlarıyla ve `item_to_container` üyeliklerini playlist adlarıyla salt okunur SQL sorgularıyla birleştirir. Şarkı dosyaları, playlist DB veya checksum dosyaları değiştirilmez.
 
 Backup ve Music Export, cihazdan bilgisayara veri okur; keyfi cihaz dosyası yazma veya silme yapmaz. Dosyaların SHA-256 envanteri, ilgili klasörün dışında sidecar dosyasında tutulur.
 
