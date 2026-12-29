@@ -6,11 +6,12 @@
 
 ## Projenin şu anki durumu
 
-Depo; mimari belgeleri, upstream araştırmaları, otomatik testler ve iki salt okunur CLI prototipi içerir:
+Depo; mimari belgeleri, upstream araştırmaları, otomatik testler ve üç CLI aracı içerir:
 - `retropod-info`: sınırlı cihaz kimlik bilgilerini okur.
 - `retropod-doctor`: host araçlarını ve USB cihaz görünürlüğünü kontrol eder.
+- `retropod-backup`: full computer backup için ön kontrol yapar; varsayılan olarak yalnızca dry-run gösterir. Gerçek yedekleme için `--execute` ve yazılı onay gerekir.
 
-Henüz jailbreak, restore, downgrade, dosya silme veya cihazda değişiklik yapan özellik uygulanmamıştır.
+Henüz jailbreak, restore, downgrade veya cihazdan dosya silme özelliği uygulanmamıştır.
 
 ## Güvenlik ilkeleri
 
@@ -42,7 +43,7 @@ python3 -m pip install -e .
 retropod-doctor
 ```
 
-Cihaz kimliğini ayrı okumak için `retropod-info` komutu kullanılabilir. Makine tarafından okunabilir çıktı için her iki komutta `--json` seçeneği vardır.
+Cihaz kimliğini ayrı okumak için `retropod-info` komutu kullanılabilir. Yedekleme planı için `retropod-backup create ./backups/ipod2nd` komutu dry-run gösterir. Yedekleme klasörünün üst dizini önceden oluşturulmuş olmalıdır. Gerçek yedekleme yalnızca `--execute` ve `BACKUP iPod2,1` onayıyla başlar. Mevcut MP3'ler ayrıca dışa aktarılmalıdır.
 
 Birim testleri:
 
@@ -57,6 +58,8 @@ pytest
 - [Mimari](docs/ARCHITECTURE.md)
 - [Yol haritası](docs/ROADMAP.md)
 - [USB diagnostics](docs/USB_DIAGNOSTICS.md)
+- [Backup workflow](docs/BACKUP_WORKFLOW.md)
+- [Backup test scenarios](docs/BACKUP_TESTS.md)
 - [Jailbreak source analysis](docs/JAILBREAK_RESEARCH.md)
 - [Pinned upstream versions and checksums](upstream.lock.json)
 - [Geliştirme rehberi](docs/DEVELOPMENT.md)
