@@ -2,15 +2,16 @@
 
 ## Phase 0 — Repository foundation
 - [x] Hedef cihaz profili ve güvenlik ilkeleri
-- [x] Harici projeler listesi
+- [x] Harici projeler ve lisans notları
 - [x] Salt okunur cihaz bilgisi prototipi
-- [ ] Linux ve Windows host ortamlarında kurulum testleri
+- [x] Otomatik Python testleri (3.10–3.13)
 
 ## Phase 1 — Read-only device discovery
+- [x] USB tanılama CLI'si ve tek cihaz seçimi
+- [x] Hassas cihaz kimliklerini rapordan maskeleme
+- [x] Host işletim sistemi ve araç kontrolü
 - [ ] Gerçek iPod'da ProductType / ProductVersion / BuildVersion doğrulaması
-- [ ] USB bağlantı ve eşleştirme tanılaması
-- [ ] Hassas kimlikleri maskeleyen tanılama raporu
-- [ ] Desteklenen host işletim sistemi matrisi
+- [ ] Windows ve Linux Mint bilgisayar kurulumunda kullanıcı testi
 
 ## Phase 2 — Backup and evidence
 - [ ] iOS 4.2.1 ile uyumlu yedekleme yöntemini doğrula
@@ -19,8 +20,10 @@
 - [ ] Geri yükleme tatbikatı; kullanıcı verisine dokunmadan test
 
 ## Phase 3 — Jailbreak integration
-- [ ] Legacy-iOS-Kit'in iPod2,1 / 4.2.1 dalını ve komutlarını denetle
-- [ ] Desteklenen Linux/macOS sürümlerini sabitle
+- [x] Legacy-iOS-Kit kaynak kodunda iPod2,1 / 4.2.1 yolunu incele
+- [x] Upstream sürümü, commit ve release hash'ini kaydet
+- [ ] “Jailbreak Device” menü akışının restore/veri kaybı etkisini kesinleştir
+- [ ] Desteklenen Linux/macOS ortamını sabitle
 - [ ] Harici aracı dry-run ve açık onay kapısıyla çağır
 - [ ] Cydia/bootstrap sonrası sağlık kontrolü
 - [ ] Başarısızlık ve kurtarma kılavuzu
