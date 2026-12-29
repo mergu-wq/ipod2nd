@@ -331,7 +331,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         artist = record.artist or "(unknown artist)"
         album = record.album or "(unknown album)"
         state = "FILE FOUND" if record.file_exists else "FILE NOT FOUND"
-        print(f"{state:14} | {artist} — {title} | {album} | {record.relative_path or '(no path)'}")
+        playlists = ", ".join(record.playlist_names) if record.playlist_names else "(none indexed)"
+        print(f"{state:14} | {artist} — {title} | {album} | "
+              f"Playlists: {playlists} | {record.relative_path or '(no path)'}")
     print("The source databases and exported media files were not modified.")
     return 0
 
