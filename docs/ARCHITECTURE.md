@@ -11,14 +11,11 @@ RetroPod Lab, cihazla konuşan katmanları kullanıcı arayüzünden ve riskli i
 5. **Feature modules** — Backup, Music Manager, package inspection, tweak development.
 6. **UI** — İlk aşamada CLI; daha sonra Windows masaüstü arayüzü.
 
-## İlk uygulama: device-info
+## Read-only prototipler
 
-`src/retropod/device_info.py` yalnızca aşağıdaki anahtarları okur:
-- ProductType
-- ProductVersion
-- BuildVersion
-
-Komut başarısız olursa işlem durur. CLI cihazda dosya değiştirmez, eşleştirme ayarını değiştirmeye çalışmaz, jailbreak başlatmaz ve benzersiz cihaz kimliklerini okumaz.
+- `retropod-info`: ProductType, ProductVersion ve BuildVersion okur.
+- `retropod-doctor`: host platformu, `idevice_id` / `ideviceinfo` kurulumunu ve tek bağlı cihazı kontrol eder. Birden fazla cihaz varsa otomatik seçim yapmaz.
+- Her iki komut da UDID'yi raporlamaz ve cihaza yazmaz.
 
 ## Müzik yönetimi tasarımı
 
