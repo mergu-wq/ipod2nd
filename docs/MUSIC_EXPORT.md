@@ -13,7 +13,7 @@ iTunes_Control/
   Artwork/ (when present)
 ```
 
-The Music directory contains media files, often in `F00`, `F01`, etc. subfolders with opaque filenames. The iTunes subfolder contains metadata databases and playlist information that can later be used to map those files back to song titles.
+The Music directory contains media files, often in `F00`, `F01`, etc. subfolders with opaque filenames. The iTunes subfolder contains metadata databases and playlist information. The `retropod-library` command reads the SQLite `Library.itdb` and `Locations.itdb` pair to map opaque filenames back to titles, artists and albums. It never writes to these databases.
 
 ## ifuse version safety
 
@@ -23,7 +23,7 @@ Use ifuse **1.2.1 or later**. Upstream explicitly warns that version 1.2.0 has a
 - 1.2.1 release: https://github.com/libimobiledevice/ifuse/releases/tag/1.2.1
 - 1.2.1 source commit: `f7eac74184ff240c8ba9cf9b413eed75968a462a`
 
-The application verifies the installed version and refuses exactly 1.2.0.
+The application verifies the installed version and refuses anything older than 1.2.1, including the known-bad 1.2.0.
 
 ## Usage
 
@@ -58,6 +58,14 @@ ifuse <temporary-mountpoint> --udid <UDID> -o ro
 ```
 
 It does not pass `--root`, does not request AFC2, and does not mount the root filesystem. It copies the entire `iTunes_Control` directory to the computer, then unmounts the device and writes a sidecar SHA-256 manifest outside the export directory.
+
+Inspect song names and their exported file paths:
+
+```bash
+retropod-library inspect ./exports/ipod-music
+```
+
+For machine-readable output use `--json`. The inspector opens the copied databases with SQLite `mode=ro` and does not alter them.
 
 Verify later:
 
