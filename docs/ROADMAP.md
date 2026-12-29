@@ -11,7 +11,9 @@
 - [x] Hassas cihaz kimliklerini rapordan maskeleme
 - [x] Host işletim sistemi ve araç kontrolü
 - [ ] Gerçek iPod'da ProductType / ProductVersion / BuildVersion doğrulaması
-- [ ] Windows ve Linux Mint bilgisayar kurulumunda kullanıcı testi
+- [x] Windows 11 / MSYS2 read-only USB test rehberi ekle
+- [ ] Windows'ta gerçek iPod bağlantısını doğrula
+- [ ] Linux Mint bilgisayar kurulumunda kullanıcı testi
 
 ## Phase 2 — Backup and evidence
 - [x] iOS 4+ için idevicebackup2 komut biçimini ve manuel desteğini doğrula
