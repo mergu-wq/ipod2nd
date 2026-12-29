@@ -40,6 +40,7 @@ class LibraryTrack:
     relative_path: str | None
     file_exists: bool
     database_file_size: int | None
+    playlist_names: tuple[str, ...]
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
@@ -236,6 +237,33 @@ def inspect_music_library(export_root: str | Path) -> list[LibraryTrack]:
         except sqlite3.Error as exc:
             raise LibraryDbError(f"Could not read Locations.itdb paths: {exc}") from exc
 
+        playlist_by_pid: dict[int, list[tuple[int, str]]] = {}
+        link_columns = _table_columns(library, "item_to_container")
+        container_columns = _table_columns(library, "container")
+        if (
+            {"item_pid", "container_pid"}.issubset(link_columns)
+            and {"pid", "name"}.issubset(container_columns)
+        ):
+            order_expr = (
+                "COALESCE(link.physical_order, 0)"
+                if "physical_order" in link_columns else "0"
+            )
+            playlist_sql = (
+                "SELECT link.item_pid AS item_pid, c.name AS playlist_name, "
+                + order_expr
+                + " AS playlist_order FROM item_to_container AS link "
+                  "JOIN container AS c ON c.pid = link.container_pid "
+                  "WHERE c.name IS NOT NULL AND c.name != '' "
+                  "ORDER BY link.item_pid, playlist_order, c.name COLLATE NOCASE"
+            )
+            try:
+                for playlist_row in library.execute(playlist_sql).fetchall():
+                    playlist_by_pid.setdefault(int(playlist_row["item_pid"]), []).append(
+                        (int(playlist_row["playlist_order"]), str(playlist_row["playlist_name"]))
+                    )
+            except sqlite3.Error as exc:
+                raise LibraryDbError(f"Could not read playlist memberships: {exc}") from exc
+
         path_by_pid: dict[int, tuple[str | None, int | None]] = {}
         for row in location_rows:
             pid = int(row["item_pid"])
@@ -263,6 +291,9 @@ def inspect_music_library(export_root: str | Path) -> list[LibraryTrack]:
                 relative_path=relative,
                 file_exists=exists,
                 database_file_size=file_size,
+                playlist_names=tuple(
+                    name for _, name in playlist_by_pid.get(pid, [])
+                ),
             ))
         return records
     finally:
