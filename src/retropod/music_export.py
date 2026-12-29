@@ -129,9 +129,14 @@ def build_music_export_plan(
     if not match:
         raise MusicExportError("Could not identify the ifuse version; refusing an unverified mount tool.")
     version_tuple = tuple(int(part) for part in match.groups())
-    if version_tuple == (1, 2, 0):
+    if version_tuple < (1, 2, 1):
+        if version_tuple == (1, 2, 0):
+            raise MusicExportError(
+                "ifuse 1.2.0 has an upstream data-corruption bug. Install 1.2.1 or later."
+            )
         raise MusicExportError(
-            "ifuse 1.2.0 has an upstream data-corruption bug. Do not use it; install 1.2.1 or later."
+            f"ifuse {match.group(0)} is older than the validated minimum 1.2.1. "
+            "Install ifuse 1.2.1 or later."
         )
 
     listing = _run([str(paths["idevice_id"]), "-l"], runner)
