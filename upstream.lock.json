@@ -66,6 +66,21 @@
         "version": "1.2.0",
         "warning": "Upstream reports a data-corruption bug in FUSE capability initialization; fixed in 1.2.1."
       }
+    },
+    "libgpod_schema_reference": {
+      "repository": "https://github.com/gtkpod/libgpod",
+      "branch": "main",
+      "source_commit": "7982c5554f78dde47fd006afbeff659201d6db3d",
+      "reference_file": "README.sqlite",
+      "reference_file_url": "https://github.com/strawberrymusicplayer/strawberry-libgpod/blob/master/README.sqlite",
+      "license_note": "The project source headers use LGPL terms; RetroPod Lab does not copy or link libgpod code. Only the documented database layout is used as a format reference.",
+      "documented_layout": [
+        "iTunes_Control/iTunes/iTunes Library.itlp/Library.itdb",
+        "iTunes_Control/iTunes/iTunes Library.itlp/Locations.itdb",
+        "Library.itdb stores item metadata such as title, artist and album",
+        "Locations.itdb maps item_pid to base location and relative media path"
+      ],
+      "integration_status": "format_reference_only_read_only_python_sqlite_inspector_added"
     }
   },
   "safety_notes": [
