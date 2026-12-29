@@ -17,12 +17,13 @@ RetroPod Lab, cihazla konuşan katmanları kullanıcı arayüzünden ve riskli i
 - `retropod-doctor`: host platformu, `idevice_id` / `ideviceinfo` kurulumunu ve tek bağlı cihazı kontrol eder.
 - `retropod-backup`: tam bilgisayar yedeği için cihaz kimliği/firmware/klasör ön kontrolünü yapar. Varsayılanı dry-run'dır. Yalnızca `--execute` ve açık yazılı onayla `idevicebackup2 backup --full` komutunu başlatır; restore veya erase komutu üretmez.
 - `retropod-music`: normal AFC medya alanını ifuse ve FUSE `ro` seçeneğiyle salt okunur bağlar; `iTunes_Control` ağacını bilgisayara kopyalayıp unmount eder. Root/AFC2 erişimi istemez.
+- `retropod-library`: `Library.itdb` içindeki song metadata'sını `Locations.itdb` içindeki dosya konumlarıyla salt okunur SQL sorgularıyla birleştirir. Şarkı dosyaları, playlist DB veya checksum dosyaları değiştirilmez.
 
 Backup ve Music Export, cihazdan bilgisayara veri okur; keyfi cihaz dosyası yazma veya silme yapmaz. Dosyaların SHA-256 envanteri, ilgili klasörün dışında sidecar dosyasında tutulur.
 
 ## Yedek ve müzik ayrımı
 
-Bir bilgisayar yedeği, bilgisayardan cihaza eşzamanlanmış MP3'leri otomatik olarak arşivlemez. Music Export bu dosyaları ve iTunes metadata dizinini ayrı olarak kopyalar. Music Manager daha sonra iTunes veritabanından opaque dosya adlarını şarkı bilgileriyle eşleştirecektir.
+Bir bilgisayar yedeği, bilgisayardan cihaza eşzamanlanmış MP3'leri otomatik olarak arşivlemez. Music Export bu dosyaları ve iTunes metadata dizinini ayrı olarak kopyalar. Library Inspector artık iTunes veritabanından opaque dosya adlarını şarkı bilgileriyle eşleştirir. Bu işlem yalnızca kopyalanmış DB'leri okur. Gelecekteki silme aracı için bu metadata ve dosya eşleşmesi temel alınacaktır.
 
 Yalnızca ses dosyasını silmek tutarsız veya hayalet kayıtlar bırakabilir; silme özelliği gerçek iOS 4.2.1 veritabanı biçimi test edilmeden geliştirilmeyecektir.
 
