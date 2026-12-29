@@ -7,6 +7,7 @@ Bu projeler **harici referans / aday araç** statüsündedir. Kaynak kodları bu
 | Legacy-iOS-Kit | https://github.com/LukeZGD/Legacy-iOS-Kit | iPod2,1 / iOS 4.2.1 jailbreak, ramdisk ve eski cihaz araçları | Kaynak düzeyinde hedef yolu bulundu; cihaz testi bekliyor |
 | libimobiledevice | https://github.com/libimobiledevice/libimobiledevice | USB lockdown, cihaz iletişimi ve idevicebackup2 | Doctor ve backup için host bağımlılığı |
 | libirecovery | https://github.com/libimobiledevice/libirecovery | Recovery / DFU iletişimi | İncelenecek |
+| ifuse | https://github.com/libimobiledevice/ifuse | Normal AFC media chroot'u salt okunur bağlayıp müzik dışa aktarma | v1.2.1'e sabitlendi; fiziksel cihaz testi bekliyor |
 | ideviceinstaller | https://github.com/libimobiledevice/ideviceinstaller | Uygulama envanteri ve kurulum araştırması | Eski iOS uyumluluğu doğrulanacak |
 | GreenPois0n | https://github.com/OpenJailbreak/greenpois0n | Tarihsel jailbreak kodu ve payload karşılaştırması | Legacy-iOS-Kit içinde payload olarak kullanılıyor |
 
