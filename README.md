@@ -66,6 +66,7 @@ pytest
 - [Read-only music export](docs/MUSIC_EXPORT.md)
 - [iTunes SQLite database notes](docs/SQLITE_LIBRARY.md)
 - [Backup test scenarios](docs/BACKUP_TESTS.md)
+- [Ölçüm temelli doğrulama](docs/EVIDENCE_DRIVEN_VALIDATION.md)
 - [Jailbreak source analysis](docs/JAILBREAK_RESEARCH.md)
 - [Pinned upstream versions and checksums](upstream.lock.json)
 - [Geliştirme rehberi](docs/DEVELOPMENT.md)
