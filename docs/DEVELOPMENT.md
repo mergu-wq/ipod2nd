@@ -15,7 +15,7 @@ python -m pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-Gerçek cihazdan salt okunur bilgi almak için bilgisayarda libimobiledevice içindeki ideviceinfo komutu bulunmalıdır.
+Gerçek cihazdan salt okunur bilgi almak için bilgisayarda libimobiledevice içindeki `ideviceinfo` komutu bulunmalıdır.
 
 ## Kod kuralları
 
