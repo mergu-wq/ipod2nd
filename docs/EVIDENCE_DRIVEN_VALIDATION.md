@@ -49,7 +49,7 @@ Cihaz bağlıyken yalnızca gerekli alanları oku:
 
 Ölçüm sırası:
 
-1. retropod-music export <hedef-klasör> ile dry-run ön kontrolü yap.
+1. retropod-music export HEDEF_KLASOR ile dry-run ön kontrolü yap.
 2. Host araçları, cihaz profili, ifuse sürümü, hedef klasör ve boş disk alanı kontrollerinin sonucunu incele.
 3. Gerçek kopyalama gerekiyorsa yalnızca salt okunur medya alanını kullan; mevcut güvenlik kapılarını ve açık onayı atlama.
 4. Dışa aktarımdan sonra SHA-256 manifestini doğrula.
