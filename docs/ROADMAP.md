@@ -18,7 +18,7 @@
 - [ ] Linux Mint bilgisayar kurulumunda kullanıcı testi
 
 ## Phase 2 — Backup and evidence
-- [x] iOS 4+ için idevicebackup2 komut biçimini ve manuel desteği doğrula
+- [x] iOS 4+ için `idevicebackup2` komut biçimini ve manuel desteğini doğrula
 - [x] Güvenli, dry-run öncelikli full-backup ön kontrolünü geliştir
 - [x] Yedek dosyaları için SHA-256 sidecar manifesti ve doğrulama
 - [ ] Gerçek iPod touch 2 / iOS 4.2.1 ile protokol testini tamamla
@@ -40,7 +40,7 @@
 - [ ] Playlist ve metadata dışa aktar
 - [x] ifuse ile salt okunur iTunes_Control dışa aktarma aracı geliştir
 - [ ] Gerçek iPod touch 2 / iOS 4.2.1 üzerinde AFC medya erişimini doğrula
-- [x] iTunes Library.itdb ve Locations.itdb dosyalarını salt okunur çözümle
+- [x] iTunes `Library.itdb` ve `Locations.itdb` dosyalarını salt okunur çözümle
 - [ ] Gerçek iPod touch 2 / iOS 4.2.1 export üzerinde DB şemasını doğrula
 - [ ] Yerel ortamda seçilmiş şarkı örneklerini metadata ve dosya konumlarıyla karşılaştır
 - [ ] Önizleme (dry-run) ve seçim listesi
