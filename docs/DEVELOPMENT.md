@@ -15,7 +15,7 @@ python -m pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-Gerçek cihazdan salt okunur bilgi almak için bilgisayarda libimobiledevice içindeki `ideviceinfo` komutu bulunmalıdır.
+Gerçek cihazdan salt okunur bilgi almak için bilgisayarda libimobiledevice içindeki ideviceinfo komutu bulunmalıdır.
 
 ## Kod kuralları
 
@@ -27,6 +27,12 @@ Gerçek cihazdan salt okunur bilgi almak için bilgisayarda libimobiledevice iç
 - Dış araç çağrıları argüman listesiyle yapılır; shell komut dizeleri birleştirilmez.
 - Komutlarda timeout ve hata kontrolü zorunludur.
 - Gerçek donanımda denenmeyen özellikler test edilmemiş olarak belgelenir.
+
+## Ölçüm ve tekrar doğrulama
+
+Yeni özellikler ve önemli hata düzeltmeleri [ölçüm temelli doğrulama rehberindeki](EVIDENCE_DRIVEN_VALIDATION.md) döngüyü izler: gerçek kaynaktan salt okunur kanıt topla, beklenen ve gözlenen sonucu karşılaştır, kök nedeni ayır, tek bir değişiklik yap ve aynı kontrolü yeniden çalıştır.
+
+Sentetik fixture ve sahte adapter testleri otomatik regresyon için gereklidir; ancak gerçek iPod / firmware testi olarak raporlanamaz. Gerçek cihazdan gelen verilerden UDID, seri numarası ve kişisel müzik bilgileri çıkarılmadan repoya eklenmez.
 
 ## Branch / commit yaklaşımı
 
